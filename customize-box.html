@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize Box - FreshBox Grocery Subscription Builder</title>
+  <meta name="description" content="Build your custom weekly grocery box. Choose box size, swap items, and set delivery day. Custom options, flexible pricing.">
+  <meta name="keywords" content="build subscription box, custom grocery box, swap broccoli, organic delivery slots">
+  <meta name="author" content="FreshBox Team">
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <script src="assets/js/theme-toggle.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="page-loader">
+    <div class="spinner-custom"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-xl navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success font-ui" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M17.636 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>FreshBox</span>
+      </a>
+
+      <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon-custom"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Home
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="index.html">Classic Home</a></li>
+              <li><a class="dropdown-item" href="home-2.html">Split Hero Home</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="customize-box.html">Customize Box</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="delivery-options.html">Delivery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="dashboard.html">Dashboard</a>
+          </li>
+        </ul>
+
+        <div class="navbar-actions">
+          <button class="navbar-action-btn theme-toggle-btn" aria-label="Toggle Theme">
+            <!-- Dynamically populated -->
+          </button>
+          <button class="navbar-action-btn rtl-toggle-btn font-ui fw-bold" style="font-size: 0.8rem;" aria-label="Toggle RTL Mode">RTL</button>
+          
+          <a href="wishlist.html" class="navbar-action-btn" aria-label="Wishlist">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span class="navbar-action-badge" id="wishlist-count" style="display: none;">0</span>
+          </a>
+
+          <a href="cart.html" class="navbar-action-btn" aria-label="Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="navbar-action-badge" id="cart-count" style="display: none;">0</span>
+          </a>
+
+          <a href="signup.html" class="btn btn-primary-custom ms-3 font-ui">Signup</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Title section -->
+  <section class="py-4 bg-light border-bottom text-center">
+    <div class="container">
+      <h1 class="font-headings h3 mb-1">Weekly Box Customizer</h1>
+      <p class="text-muted small mb-0">Follow our quick 7-step wizard to arrange your custom weekly organic deliveries.</p>
+    </div>
+  </section>
+
+  <!-- Multi-step Wizard Container -->
+  <section class="py-5">
+    <div class="container">
+      <!-- Steps Navigation Nodes -->
+      <div class="customize-step-bar">
+        <div class="customize-step-progress"></div>
+        <div class="customize-step-node active" data-step="1">1<span class="customize-step-label">Size</span></div>
+        <div class="customize-step-node" data-step="2">2<span class="customize-step-label">Theme</span></div>
+        <div class="customize-step-node" data-step="3">3<span class="customize-step-label">Pick</span></div>
+        <div class="customize-step-node" data-step="4">4<span class="customize-step-label">Qty</span></div>
+        <div class="customize-step-node" data-step="5">5<span class="customize-step-label">Schedule</span></div>
+        <div class="customize-step-node" data-step="6">6<span class="customize-step-label">Review</span></div>
+        <div class="customize-step-node" data-step="7">7<span class="customize-step-label">Ready</span></div>
+      </div>
+
+      <div class="row">
+        <!-- Wizard contents -->
+        <div class="col-lg-9">
+          
+          <!-- STEP 1: Household Size -->
+          <div class="customize-step-card active">
+            <h3 class="font-headings mb-3 text-center">Step 1: Choose Household Size</h3>
+            <p class="text-center text-secondary mb-5">Select a limit that fits your household's weekly cooking appetites.</p>
+            <div class="row g-4 justify-content-center">
+              <div class="col-sm-6 col-md-3">
+                <div class="box-option-card household-card" data-size="single">
+                  <div class="fs-1 mb-2">👤</div>
+                  <h4 class="font-ui h5">Single</h4>
+                  <p class="small text-secondary mb-0">8 weekly items limit</p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="box-option-card household-card active" data-size="couple">
+                  <div class="fs-1 mb-2">👥</div>
+                  <h4 class="font-ui h5">Couple</h4>
+                  <p class="small text-secondary mb-0">12 weekly items limit</p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="box-option-card household-card" data-size="family">
+                  <div class="fs-1 mb-2">👨‍👩‍👧</div>
+                  <h4 class="font-ui h5">Small Family</h4>
+                  <p class="small text-secondary mb-0">18 weekly items limit</p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="box-option-card household-card" data-size="large">
+                  <div class="fs-1 mb-2">🏡</div>
+                  <h4 class="font-ui h5">Large Family</h4>
+                  <p class="small text-secondary mb-0">24 weekly items limit</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Box theme -->
+          <div class="customize-step-card">
+            <h3 class="font-headings mb-3 text-center">Step 2: Choose Box Style Theme</h3>
+            <p class="text-center text-secondary mb-5">This will populate your box default items which you can swap later.</p>
+            <div class="row g-4">
+              <div class="col-sm-6 col-md-3">
+                <div class="box-option-card boxtype-card active" data-type="essential">
+                  <div class="fs-1 mb-2">🥬</div>
+                  <h4 class="font-ui h5">Essential Mixed</h4>
+                  <p class="small text-secondary mb-0">Balanced fruits & vegetables</p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="box-option-card boxtype-card" data-type="organic">
+                  <div class="fs-1 mb-2">🍓</div>
+                  <h4 class="font-ui h5">Organic Greens</h4>
+                  <p class="small text-secondary mb-0">100% organic farm picks</p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="box-option-card boxtype-card" data-type="fruitveg">
+                  <div class="fs-1 mb-2">🍎</div>
+                  <h4 class="font-ui h5">Only Fruit Box</h4>
+                  <p class="small text-secondary mb-0">Fresh berries, oranges & apples</p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="box-option-card boxtype-card" data-type="custom">
+                  <div class="fs-1 mb-2">✏</div>
+                  <h4 class="font-ui h5">Custom Blank</h4>
+                  <p class="small text-secondary mb-0">Start empty & pick everything</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: Product picker -->
+          <div class="customize-step-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="font-headings mb-0 h4">Step 3: Select Products</h3>
+              <span id="picker-progress-text" class="font-ui fw-bold text-success">0 of 12 Items Selected</span>
+            </div>
+            <div class="progress mb-4" style="height: 10px;">
+              <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" id="picker-progress-bar" role="progressbar" style="width: 0%;"></div>
+            </div>
+            <!-- Product selection grid -->
+            <div class="row g-3" id="custom-products-grid">
+              <!-- Loaded dynamically by subscription.js -->
+            </div>
+          </div>
+
+          <!-- STEP 4: Adjust Quantities -->
+          <div class="customize-step-card">
+            <h3 class="font-headings mb-3 h4">Step 4: Set Quantities & Weights</h3>
+            <p class="text-secondary small mb-4">Adjust quantities of your selected products to match your cooking needs.</p>
+            <div id="quantities-list">
+              <!-- Loaded dynamically -->
+            </div>
+          </div>
+
+          <!-- STEP 5: Delivery Schedule -->
+          <div class="customize-step-card">
+            <h3 class="font-headings mb-3 text-center">Step 5: Select Delivery Day & Schedule</h3>
+            <p class="text-center text-secondary mb-5">Insulated eco-box deliveries are completed between 8 AM and 6 PM.</p>
+            
+            <h4 class="h5 font-headings mb-3">Choose Preferred Delivery Day</h4>
+            <div class="row g-3 mb-4">
+              <div class="col-4">
+                <div class="box-option-card day-card active" data-day="Wednesday">
+                  <div class="fw-bold font-ui">Wednesday</div>
+                  <span class="small text-success font-ui">Available slots</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="box-option-card day-card" data-day="Friday">
+                  <div class="fw-bold font-ui">Friday</div>
+                  <span class="small text-success font-ui">Available slots</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="box-option-card day-card" data-day="Saturday">
+                  <div class="fw-bold font-ui">Saturday</div>
+                  <span class="small text-success font-ui">Suburban slots only</span>
+                </div>
+              </div>
+            </div>
+
+            <h4 class="h5 font-headings mb-3">Delivery Frequency</h4>
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="box-option-card frequency-card active" data-freq="weekly">
+                  <div class="fw-bold font-ui">Weekly Deliveries</div>
+                  <p class="small text-secondary mb-0">Delivered every week. Best value.</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="box-option-card frequency-card" data-freq="biweekly">
+                  <div class="fw-bold font-ui">Bi-Weekly Deliveries</div>
+                  <p class="small text-secondary mb-0">Delivered every two weeks.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 6: Review Subscription -->
+          <div class="customize-step-card">
+            <h3 class="font-headings mb-4 text-center">Step 6: Review Subscription Details</h3>
+            <div id="subscription-review-details">
+              <!-- Loaded dynamically -->
+            </div>
+          </div>
+
+          <!-- STEP 7: Redirecting / checkout -->
+          <div class="customize-step-card text-center py-5">
+            <h3 class="font-headings mb-3">Step 7: Compiling Your Box Summary...</h3>
+            <div class="spinner-border text-success my-4" role="status" style="width: 3rem; height: 3rem;"></div>
+            <p class="text-secondary">We are saving your choices and packaging your cart items. Redirecting to checkout...</p>
+          </div>
+
+          <!-- Navigation controls -->
+          <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+            <button class="btn btn-secondary-custom" id="customize-prev-btn" style="visibility: hidden;">Previous Step</button>
+            <button class="btn btn-primary-custom" id="customize-next-btn">Next Step</button>
+          </div>
+
+        </div>
+
+        <!-- Sticky Box Summary widget -->
+        <div class="col-lg-3 mt-4 mt-lg-0">
+          <div class="card p-4 box-summary-sticky shadow-sm" id="sticky-box-summary">
+            <!-- Rendered dynamically by subscription.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-md-6 col-xl-3">
+          <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success font-ui mb-3" href="index.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M17.636 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>FreshBox</span>
+          </a>
+          <p class="text-secondary small">FreshBox is a commercial-grade grocery subscription platform sourcing certified organic and pesticide-free foods directly from ethical, sustainable local farms.</p>
+          <div class="footer-social-wrapper">
+            <a href="#" class="footer-social-icon" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H7v3h2v9h3v-9h2.72l.4-3H12V6.5a1 1 0 0 1 1-1h1.5V2H12c-2.44 0-4 1.56-4 4V8z"/></svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-2 offset-xl-1">
+          <h4 class="footer-title">Shop</h4>
+          <a href="shop.html?category=fruits" class="footer-link">Fruits</a>
+          <a href="shop.html?category=vegetables" class="footer-link">Vegetables</a>
+          <a href="shop.html?category=pantry" class="footer-link">Pantry</a>
+          <a href="shop.html?category=dairy" class="footer-link">Dairy & Eggs</a>
+          <a href="shop.html?category=bakery" class="footer-link">Bakery</a>
+          <a href="shop.html?organic=true" class="footer-link">Organic</a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <h4 class="footer-title">Customer Support</h4>
+          <a href="index.html#how-it-works" class="footer-link">How It Works</a>
+          <a href="delivery-options.html" class="footer-link">Delivery Areas</a>
+          <a href="dashboard.html" class="footer-link">Subscription Help</a>
+          <a href="contact.html" class="footer-link">Returns Policy</a>
+          <a href="contact.html" class="footer-link">Frequently Asked Questions</a>
+          <a href="contact.html" class="footer-link">Contact Support</a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <h4 class="footer-title">Newsletter + Social</h4>
+          <p class="text-secondary small mb-3">Join our community for weekly healthy lifestyle tips, recipes, and $10 off your first subscription box.</p>
+          <form class="mb-3" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+            <div class="input-group">
+              <input type="email" class="form-control" placeholder="Email Address" required>
+              <button class="btn btn-success" type="submit">Join</button>
+            </div>
+          </form>
+          <div class="d-flex gap-2">
+            <span class="badge bg-dark">Visa</span>
+            <span class="badge bg-dark">MasterCard</span>
+            <span class="badge bg-dark">Amex</span>
+            <span class="badge bg-dark">PayPal</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        <p class="mb-0">&copy; 2026 FreshBox Subscription Service. All rights reserved. ThemeForest quality standard.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/subscription.js"></script>
+  <script src="assets/js/animations.js"></script>
+</body>
+</html>

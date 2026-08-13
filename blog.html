@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - FreshBox Grocery & Sustainability Guide</title>
+  <meta name="description" content="Read healthy organic cooking recipes, vegetable storage tips, farm guides, and sustainable grocery advice.">
+  <meta name="keywords" content="organic blog, zero waste kitchen, storage tips, autumn recipes">
+  <meta name="author" content="FreshBox Team">
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <script src="assets/js/theme-toggle.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="page-loader">
+    <div class="spinner-custom"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-xl navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success font-ui" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M17.636 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>FreshBox</span>
+      </a>
+
+      <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon-custom"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Home
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="index.html">Classic Home</a></li>
+              <li><a class="dropdown-item" href="home-2.html">Split Hero Home</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="customize-box.html">Customize Box</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="delivery-options.html">Delivery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="dashboard.html">Dashboard</a>
+          </li>
+        </ul>
+
+        <div class="navbar-actions">
+          <button class="navbar-action-btn theme-toggle-btn" aria-label="Toggle Theme">
+            <!-- Dynamically populated -->
+          </button>
+          <button class="navbar-action-btn rtl-toggle-btn font-ui fw-bold" style="font-size: 0.8rem;" aria-label="Toggle RTL Mode">RTL</button>
+          
+          <a href="wishlist.html" class="navbar-action-btn" aria-label="Wishlist">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span class="navbar-action-badge" id="wishlist-count" style="display: none;">0</span>
+          </a>
+
+          <a href="cart.html" class="navbar-action-btn" aria-label="Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="navbar-action-badge" id="cart-count" style="display: none;">0</span>
+          </a>
+
+          <a href="signup.html" class="btn btn-primary-custom ms-3 font-ui">Signup</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="py-5 bg-light border-bottom text-center">
+    <div class="container">
+      <h1 class="font-headings mb-1">FreshBox Kitchen Journal</h1>
+      <p class="text-muted small mb-0">Learn healthy organic recipes, agricultural guidelines, and green tips from our experts.</p>
+    </div>
+  </section>
+
+  <!-- Blog Listing -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Sidebar filters -->
+        <aside class="col-lg-3 mb-4">
+          <div class="card p-4">
+            <h4 class="font-headings h5 mb-3 border-bottom pb-2">Categories</h4>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-2"><a href="#" class="text-secondary small">🥗 Recipes (12)</a></li>
+              <li class="mb-2"><a href="#" class="text-secondary small">🥬 Sustainability (8)</a></li>
+              <li class="mb-2"><a href="#" class="text-secondary small">🩺 Health & Wellness (15)</a></li>
+              <li class="mb-2"><a href="#" class="text-secondary small">🚜 Farm Sourcing (5)</a></li>
+            </ul>
+
+            <h4 class="font-headings h5 mb-3 border-bottom pb-2">Recent Posts</h4>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-3">
+                <a href="blog-details.html" class="font-ui text-dark fw-bold small d-block">Storing Fresh Berries Guide</a>
+                <span class="text-muted small">August 10, 2026</span>
+              </li>
+              <li>
+                <a href="blog-details.html" class="font-ui text-dark fw-bold small d-block">Local Wildflower Honey Perks</a>
+                <span class="text-muted small">August 08, 2026</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Main Blog list -->
+        <main class="col-lg-9">
+          <div class="row g-4">
+            <!-- Article 1 -->
+            <div class="col-md-6">
+              <div class="product-card">
+                <div class="product-image-container">
+                  <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=600&auto=format&fit=crop&q=80" alt="Winter root veggies" class="product-image">
+                </div>
+                <span class="product-category">Recipes</span>
+                <h3 class="font-ui h5 mt-2"><a href="blog-details.html" class="text-dark">5 Sheet-Pan Recipes Using Seasonal Root Veggies</a></h3>
+                <p class="text-secondary small">Roast winter carrots, beets, and sweet potatoes together with minimal oil for an easy, nutrient-rich dinner sides.</p>
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  <span class="text-muted small">August 12, 2026</span>
+                  <a href="blog-details.html" class="fw-bold small text-success">Read Post →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Article 2 -->
+            <div class="col-md-6">
+              <div class="product-card">
+                <div class="product-image-container">
+                  <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600&auto=format&fit=crop&q=80" alt="Fruit cleaning" class="product-image">
+                </div>
+                <span class="product-category">Sustainability</span>
+                <h3 class="font-ui h5 mt-2"><a href="blog-details.html" class="text-dark">The Ultimate Guide to Storing Fresh Organic Berries</a></h3>
+                <p class="text-secondary small">Stop throwing away molded strawberries. Use our quick vinegar dilution steps to triple berry shelf life.</p>
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  <span class="text-muted small">August 10, 2026</span>
+                  <a href="blog-details.html" class="fw-bold small text-success">Read Post →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Article 3 -->
+            <div class="col-md-6">
+              <div class="product-card">
+                <div class="product-image-container">
+                  <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&auto=format&fit=crop&q=80" alt="Wildhoney jar" class="product-image">
+                </div>
+                <span class="product-category">Health</span>
+                <h3 class="font-ui h5 mt-2"><a href="blog-details.html" class="text-dark">Why Local Raw Honey Belongs in Your Autumn Pantry</a></h3>
+                <p class="text-secondary small">Raw honey is loaded with helpful local pollens and enzymes that naturally protect you from seasonal pollen allergies.</p>
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  <span class="text-muted small">August 08, 2026</span>
+                  <a href="blog-details.html" class="fw-bold small text-success">Read Post →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Article 4 -->
+            <div class="col-md-6">
+              <div class="product-card">
+                <div class="product-image-container">
+                  <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&auto=format&fit=crop&q=80" alt="Milkbottles organic" class="product-image">
+                </div>
+                <span class="product-category">Farm Sourcing</span>
+                <h3 class="font-ui h5 mt-2"><a href="blog-details.html" class="text-dark">Understanding Dairy Labels: Grass-Fed vs. Organic</a></h3>
+                <p class="text-secondary small">Demystify pasture labels. Find out what specific metrics make milk certified grass-fed and why it benefits you.</p>
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  <span class="text-muted small">August 05, 2026</span>
+                  <a href="blog-details.html" class="fw-bold small text-success">Read Post →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Article 5 -->
+            <div class="col-md-6">
+              <div class="product-card">
+                <div class="product-image-container">
+                  <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600&auto=format&fit=crop&q=80" alt="Windowsill Herb Garden" class="product-image">
+                </div>
+                <span class="product-category">Gardening</span>
+                <h3 class="font-ui h5 mt-2"><a href="blog-details.html" class="text-dark">How to Start a Windowsill Herb Garden This Weekend</a></h3>
+                <p class="text-secondary small">Grow your own fresh basil, mint, and cilantro indoors. Learn about lighting, water requirements, and the best potting soil mix.</p>
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  <span class="text-muted small">August 02, 2026</span>
+                  <a href="blog-details.html" class="fw-bold small text-success">Read Post →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Article 6 -->
+            <div class="col-md-6">
+              <div class="product-card">
+                <div class="product-image-container">
+                  <img src="https://images.unsplash.com/photo-1595079676339-1534801ad6cf?w=600&auto=format&fit=crop&q=80" alt="Grocery box packaging" class="product-image">
+                </div>
+                <span class="product-category">Zero Waste</span>
+                <h3 class="font-ui h5 mt-2"><a href="blog-details.html" class="text-dark">6 Creative Ways to Repurpose Grocery Box Packaging</a></h3>
+                <p class="text-secondary small">Reduce your carbon footprint. Discover how to turn cardboard delivery boxes and insulated liners into seedling starters, organizers, or crafts.</p>
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  <span class="text-muted small">July 30, 2026</span>
+                  <a href="blog-details.html" class="fw-bold small text-success">Read Post →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-md-6 col-xl-3">
+          <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success font-ui mb-3" href="index.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M17.636 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>FreshBox</span>
+          </a>
+          <p class="text-secondary small">FreshBox is a commercial-grade grocery subscription platform sourcing certified organic and pesticide-free foods directly from ethical, sustainable local farms.</p>
+          <div class="footer-social-wrapper">
+            <a href="#" class="footer-social-icon" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H7v3h2v9h3v-9h2.72l.4-3H12V6.5a1 1 0 0 1 1-1h1.5V2H12c-2.44 0-4 1.56-4 4V8z"/></svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-2 offset-xl-1">
+          <h4 class="footer-title">Shop</h4>
+          <a href="shop.html?category=fruits" class="footer-link">Fruits</a>
+          <a href="shop.html?category=vegetables" class="footer-link">Vegetables</a>
+          <a href="shop.html?category=pantry" class="footer-link">Pantry</a>
+          <a href="shop.html?category=dairy" class="footer-link">Dairy & Eggs</a>
+          <a href="shop.html?category=bakery" class="footer-link">Bakery</a>
+          <a href="shop.html?organic=true" class="footer-link">Organic</a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <h4 class="footer-title">Customer Support</h4>
+          <a href="index.html#how-it-works" class="footer-link">How It Works</a>
+          <a href="delivery-options.html" class="footer-link">Delivery Areas</a>
+          <a href="dashboard.html" class="footer-link">Subscription Help</a>
+          <a href="contact.html" class="footer-link">Returns Policy</a>
+          <a href="contact.html" class="footer-link">Frequently Asked Questions</a>
+          <a href="contact.html" class="footer-link">Contact Support</a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <h4 class="footer-title">Newsletter + Social</h4>
+          <p class="text-secondary small mb-3">Join our community for weekly healthy lifestyle tips, recipes, and $10 off your first subscription box.</p>
+          <form class="mb-3" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+            <div class="input-group">
+              <input type="email" class="form-control" placeholder="Email Address" required>
+              <button class="btn btn-success" type="submit">Join</button>
+            </div>
+          </form>
+          <div class="d-flex gap-2">
+            <span class="badge bg-dark">Visa</span>
+            <span class="badge bg-dark">MasterCard</span>
+            <span class="badge bg-dark">Amex</span>
+            <span class="badge bg-dark">PayPal</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        <p class="mb-0">&copy; 2026 FreshBox Subscription Service. All rights reserved. ThemeForest quality standard.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/animations.js"></script>
+</body>
+</html>

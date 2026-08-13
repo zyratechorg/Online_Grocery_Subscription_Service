@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshBox - Fresh Groceries Weekly Subscription (Home 2)</title>
+  <meta name="description"
+    content="Choose your grocery box and schedule weekly fresh deliveries. Customize your box, pause, skip, and manage your account.">
+  <meta name="keywords"
+    content="grocery subscription, vegetable box, local farm produce, organic milk, weekly meal box">
+  <meta name="author" content="FreshBox Team">
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <script src="assets/js/theme-toggle.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+
+<body>
+
+  <!-- Loading Screen -->
+  <div class="page-loader">
+    <div class="spinner-custom"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-xl navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success font-ui" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M17.636 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>FreshBox</span>
+      </a>
+
+      <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon-custom"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Home
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="index.html">Classic Home</a></li>
+              <li><a class="dropdown-item active" href="home-2.html">Split Hero Home</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="customize-box.html">Customize Box</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="delivery-options.html">Delivery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="dashboard.html">Dashboard</a>
+          </li>
+        </ul>
+
+        <div class="navbar-actions">
+          <button class="navbar-action-btn theme-toggle-btn" aria-label="Toggle Theme">
+            <!-- Dynamically populated -->
+          </button>
+          <button class="navbar-action-btn rtl-toggle-btn font-ui fw-bold" style="font-size: 0.8rem;"
+            aria-label="Toggle RTL Mode">RTL</button>
+
+          <a href="wishlist.html" class="navbar-action-btn" aria-label="Wishlist">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span class="navbar-action-badge" id="wishlist-count" style="display: none;">0</span>
+          </a>
+
+          <a href="cart.html" class="navbar-action-btn" aria-label="Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="navbar-action-badge" id="cart-count" style="display: none;">0</span>
+          </a>
+
+          <a href="signup.html" class="btn btn-primary-custom ms-3 font-ui">Signup</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Alternate Split Hero Section -->
+  <header class="py-5"
+    style="background: linear-gradient(135deg, rgba(22, 101, 52, 0.05) 0%, rgba(20, 184, 166, 0.05) 100%);">
+    <div class="container py-4">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0 pr-lg-5">
+          <span class="badge bg-success mb-3 px-3 py-2 font-ui">FLEXIBLE SUBSCRIPTIONS</span>
+          <h1 class="display-4 fw-bold mb-3 font-headings">Organics, Groceries & Local produce. <span>No
+              Commitment.</span></h1>
+          <p class="text-secondary mb-4 fs-5">A revolutionary way to shop. Select your custom box size, specify delivery
+            frequency, and choose from hundreds of fresh bakery, dairy, organic veggies and grains. We deliver in
+            insulated reusable totes directly to your kitchen.</p>
+          <form class="p-3 bg-white shadow rounded d-flex flex-column flex-sm-row gap-2 mb-4"
+            onsubmit="event.preventDefault(); window.location.href='customize-box.html';">
+            <input type="text" class="form-control border-0" placeholder="Enter Zip Code to check coverage..." required>
+            <button type="submit" class="btn btn-primary-custom flex-shrink-0">Check Coverage & Begin</button>
+          </form>
+          <div class="d-flex align-items-center gap-4">
+            <div class="d-flex align-items-center gap-2">
+              <span class="text-success fs-3">✔</span>
+              <span class="small font-ui fw-bold">No Contracts</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="text-success fs-3">✔</span>
+              <span class="small font-ui fw-bold">Eco-Tote Delivery</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="text-success fs-3">✔</span>
+              <span class="small font-ui fw-bold">Skip Weeks Portal</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop&q=80"
+              alt="Insulated Fresh Tote Delivery Box" class="img-fluid rounded-lg shadow-lg">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shop by Dietary Preference -->
+  <section class="py-5 my-5">
+    <div class="container">
+      <div class="section-title-wrapper text-center">
+        <span class="section-tagline">Tailored to Your Lifestyle</span>
+        <h2 class="section-title">Shop by Dietary Preferences</h2>
+      </div>
+      <div class="row g-4">
+        <!-- Keto -->
+        <div class="col-md-6 col-xl-3">
+          <div class="glass-card text-center p-4">
+            <div class="category-icon-wrapper fs-1">🥑</div>
+            <h4 class="font-ui mt-3">Keto Friendly</h4>
+            <p class="text-secondary small">High fat, low carb produce including grass-fed meats, eggs, avocados, and
+              fresh nuts.</p>
+            <a href="shop.html?preference=keto" class="btn btn-sm btn-outline-success font-ui mt-2">Explore Keto</a>
+          </div>
+        </div>
+        <!-- Vegan -->
+        <div class="col-md-6 col-xl-3">
+          <div class="glass-card text-center p-4">
+            <div class="category-icon-wrapper fs-1">🌿</div>
+            <h4 class="font-ui mt-3">100% Vegan</h4>
+            <p class="text-secondary small">Entirely plant-based fresh vegetables, fruits, pulses, nut milks, and
+              dairy-free spreads.</p>
+            <a href="shop.html?preference=vegan" class="btn btn-sm btn-outline-success font-ui mt-2">Explore Vegan</a>
+          </div>
+        </div>
+        <!-- Gluten Free -->
+        <div class="col-md-6 col-xl-3">
+          <div class="glass-card text-center p-4">
+            <div class="category-icon-wrapper fs-1">🌾</div>
+            <h4 class="font-ui mt-3">Gluten-Free</h4>
+            <p class="text-secondary small">Certified gluten-free oats, ancient grains, baking flours, cereals, and
+              organic veggies.</p>
+            <a href="shop.html?preference=glutenfree" class="btn btn-sm btn-outline-success font-ui mt-2">Explore
+              Gluten-Free</a>
+          </div>
+        </div>
+        <!-- Organic -->
+        <div class="col-md-6 col-xl-3">
+          <div class="glass-card text-center p-4">
+            <div class="category-icon-wrapper fs-1">🥬</div>
+            <h4 class="font-ui mt-3">Certified Organic</h4>
+            <p class="text-secondary small">Strictly pesticide-free fruits, root vegetables, dairy products, eggs, and
+              raw honeys.</p>
+            <a href="shop.html?organic=true" class="btn btn-sm btn-outline-success font-ui mt-2">Explore Organic</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Customization Promo -->
+  <section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=700&auto=format&fit=crop&q=80"
+            alt="Customize Grocery Box Preview" class="img-fluid rounded shadow">
+        </div>
+        <div class="col-lg-6 ps-lg-5">
+          <span class="hero-tagline">Interactive Customizer</span>
+          <h2 class="mb-4 font-headings">Customize your box down to the last item.</h2>
+          <p class="text-secondary mb-4">Unlike other subscription plans, we don't lock you into pre-selected boxes. Our
+            customizer tool allows you to set household limits, swap broccoli for asparagus, add fresh croissants, or
+            schedule double eggs for next week.</p>
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2">
+                <span class="text-success fw-bold">✓</span>
+                <span class="font-ui text-secondary">Household limits from 8 to 24 items</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2">
+                <span class="text-success fw-bold">✓</span>
+                <span class="font-ui text-secondary">Live pricing and savings tracking</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2">
+                <span class="text-success fw-bold">✓</span>
+                <span class="font-ui text-secondary">Swap items with 1 click</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2">
+                <span class="text-success fw-bold">✓</span>
+                <span class="font-ui text-secondary">Save presets for next week</span>
+              </div>
+            </div>
+          </div>
+          <a href="customize-box.html" class="btn btn-primary-custom">Try Box Customizer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zip Checker & Coverage Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="glass-card p-5 border-primary">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <h2 class="font-headings">Where we deliver</h2>
+            <p class="text-secondary">We expand our carbon-neutral delivery fleet monthly. We currently cover most major
+              metropolitan areas and surrounding green suburbs. Enter your details below to check active coverage slots.
+            </p>
+            <form class="row g-3 mt-2"
+              onsubmit="event.preventDefault(); alert('We deliver to your zip code! Green slots are available next Wednesday.');">
+              <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Enter zip code (e.g. 90210, 10001)" required>
+              </div>
+              <div class="col-sm-4">
+                <button type="submit" class="btn btn-success w-100 font-ui">Check Zip</button>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-6 ps-lg-5">
+            <ul class="list-unstyled mb-0">
+              <li class="mb-3 d-flex align-items-start gap-3">
+                <span class="fs-4">🚚</span>
+                <div>
+                  <h5 class="mb-1 font-ui">Insulated Packaging</h5>
+                  <p class="text-secondary small mb-0">Delivered in clean, temperature-controlled boxes that keep dairy
+                    chilled for up to 8 hours.</p>
+                </div>
+              </li>
+              <li class="mb-3 d-flex align-items-start gap-3">
+                <span class="fs-4">📅</span>
+                <div>
+                  <h5 class="mb-1 font-ui">Pick Your Day</h5>
+                  <p class="text-secondary small mb-0">Receive deliveries on Wednesday, Friday, or Saturday depending on
+                    your local region slots.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Healthy Tips Blog Preview -->
+  <section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="section-title-wrapper text-center">
+        <span class="section-tagline">Healthy Eating Tips</span>
+        <h2 class="section-title">From the FreshBox Blog</h2>
+      </div>
+      <div class="row g-4">
+        <!-- Blog 1 -->
+        <div class="col-md-4">
+          <div class="product-card">
+            <div class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=600&auto=format&fit=crop&q=80"
+                alt="Root veggies cooking" class="product-image">
+            </div>
+            <span class="product-category">Recipes</span>
+            <h4 class="font-ui mt-2"><a href="blog-details.html">5 Easy Sheet-Pan Recipes Using Seasonal Veggies</a>
+            </h4>
+            <p class="text-secondary small mt-2">Discover how to roast winter carrots, parsnips, and beets into quick
+              weeknight meals using basic pantry herbs and cold-pressed olive oils.</p>
+            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+              <span class="text-muted small">August 12, 2026</span>
+              <a href="blog-details.html" class="fw-bold small text-success">Read More →</a>
+            </div>
+          </div>
+        </div>
+        <!-- Blog 2 -->
+        <div class="col-md-4">
+          <div class="product-card">
+            <div class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600&auto=format&fit=crop&q=80"
+                alt="Berries storage" class="product-image">
+            </div>
+            <span class="product-category">Sustainability</span>
+            <h4 class="font-ui mt-2"><a href="blog-details.html">The Ultimate Guide to Storing Fresh Organic Berries</a>
+            </h4>
+            <p class="text-secondary small mt-2">Prevent mold and waste. Follow our simple, scientifically proven
+              vinegar-wash steps to keep strawberries and blueberries crisp for weeks.</p>
+            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+              <span class="text-muted small">August 10, 2026</span>
+              <a href="blog-details.html" class="fw-bold small text-success">Read More →</a>
+            </div>
+          </div>
+        </div>
+        <!-- Blog 3 -->
+        <div class="col-md-4">
+          <div class="product-card">
+            <div class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&auto=format&fit=crop&q=80"
+                alt="Raw Honey benefits" class="product-image">
+            </div>
+            <span class="product-category">Health & Wellness</span>
+            <h4 class="font-ui mt-2"><a href="blog-details.html">Why Local Raw Honey belongs in Your Autumn Pantry</a>
+            </h4>
+            <p class="text-secondary small mt-2">Raw, unpasteurized wildflower honey contains native pollen and enzymes
+              that boost seasonal immunity and act as natural sweeteners.</p>
+            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+              <span class="text-muted small">August 08, 2026</span>
+              <a href="blog-details.html" class="fw-bold small text-success">Read More →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-md-6 col-xl-3">
+          <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success font-ui mb-3" href="index.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M17.636 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>FreshBox</span>
+          </a>
+          <p class="text-secondary small">FreshBox is a commercial-grade grocery subscription platform sourcing
+            certified organic and pesticide-free foods directly from ethical, sustainable local farms.</p>
+          <div class="footer-social-wrapper">
+            <a href="#" class="footer-social-icon" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 8H7v3h2v9h3v-9h2.72l.4-3H12V6.5a1 1 0 0 1 1-1h1.5V2H12c-2.44 0-4 1.56-4 4V8z" />
+              </svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-2 offset-xl-1">
+          <h4 class="footer-title">Shop</h4>
+          <a href="shop.html?category=fruits" class="footer-link">Fruits</a>
+          <a href="shop.html?category=vegetables" class="footer-link">Vegetables</a>
+          <a href="shop.html?category=pantry" class="footer-link">Pantry</a>
+          <a href="shop.html?category=dairy" class="footer-link">Dairy & Eggs</a>
+          <a href="shop.html?category=bakery" class="footer-link">Bakery</a>
+          <a href="shop.html?organic=true" class="footer-link">Organic</a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <h4 class="footer-title">Customer Support</h4>
+          <a href="index.html#how-it-works" class="footer-link">How It Works</a>
+          <a href="delivery-options.html" class="footer-link">Delivery Areas</a>
+          <a href="dashboard.html" class="footer-link">Subscription Help</a>
+          <a href="contact.html" class="footer-link">Returns Policy</a>
+          <a href="contact.html" class="footer-link">Frequently Asked Questions</a>
+          <a href="contact.html" class="footer-link">Contact Support</a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <h4 class="footer-title">Newsletter + Social</h4>
+          <p class="text-secondary small mb-3">Join our community for weekly healthy lifestyle tips, recipes, and $10
+            off your first subscription box.</p>
+          <form class="mb-3" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+            <div class="input-group">
+              <input type="email" class="form-control" placeholder="Email Address" required>
+              <button class="btn btn-success" type="submit">Join</button>
+            </div>
+          </form>
+          <div class="d-flex gap-2">
+            <span class="badge bg-dark">Visa</span>
+            <span class="badge bg-dark">MasterCard</span>
+            <span class="badge bg-dark">Amex</span>
+            <span class="badge bg-dark">PayPal</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        <p class="mb-0">&copy; 2026 FreshBox Subscription Service. All rights reserved. ThemeForest quality standard.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/animations.js"></script>
+</body>
+
+</html>

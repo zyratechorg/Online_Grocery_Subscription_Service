@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Secure Payment - FreshBox</title>
+  <meta name="description" content="Secure Checkout. Finalize your weekly grocery subscription and organic box scheduling. Free shipping.">
+  <meta name="keywords" content="secure checkout grocery, billing organic, complete subscription box">
+  <meta name="author" content="FreshBox Team">
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <script src="assets/js/theme-toggle.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="page-loader">
+    <div class="spinner-custom"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-xl navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success font-ui" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M17.636 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>FreshBox</span>
+      </a>
+
+      <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon-custom"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Home
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="index.html">Classic Home</a></li>
+              <li><a class="dropdown-item" href="home-2.html">Split Hero Home</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="customize-box.html">Customize Box</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="delivery-options.html">Delivery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="dashboard.html">Dashboard</a>
+          </li>
+        </ul>
+
+        <div class="navbar-actions">
+          <button class="navbar-action-btn theme-toggle-btn" aria-label="Toggle Theme">
+            <!-- Dynamically populated -->
+          </button>
+          <button class="navbar-action-btn rtl-toggle-btn font-ui fw-bold" style="font-size: 0.8rem;" aria-label="Toggle RTL Mode">RTL</button>
+          
+          <a href="wishlist.html" class="navbar-action-btn" aria-label="Wishlist">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span class="navbar-action-badge" id="wishlist-count" style="display: none;">0</span>
+          </a>
+
+          <a href="cart.html" class="navbar-action-btn" aria-label="Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="navbar-action-badge" id="cart-count" style="display: none;">0</span>
+          </a>
+
+          <a href="signup.html" class="btn btn-primary-custom ms-3 font-ui">Signup</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Checkout Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Billing Details Form -->
+        <div class="col-lg-7 mb-4">
+          <div class="card p-4">
+            <h3 class="font-headings h4 mb-3 border-bottom pb-2">Billing & Shipping Details</h3>
+            
+            <form id="checkout-form">
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label font-ui fw-bold small">First Name</label>
+                  <input type="text" class="form-control" placeholder="John" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label font-ui fw-bold small">Last Name</label>
+                  <input type="text" class="form-control" placeholder="Doe" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label font-ui fw-bold small">Email Address</label>
+                <input type="email" class="form-control" placeholder="johndoe@example.com" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label font-ui fw-bold small">Shipping Address</label>
+                <input type="text" class="form-control" placeholder="128 Fresh Meadows Lane" id="ship-street" required>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                  <label class="form-label font-ui fw-bold small">City</label>
+                  <input type="text" class="form-control" placeholder="Greenfield" id="ship-city" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label font-ui fw-bold small">Zip Code</label>
+                  <input type="text" class="form-control" placeholder="84021" id="ship-zip" required>
+                </div>
+              </div>
+
+              <h3 class="font-headings h4 mb-3 border-bottom pb-2">Secure Payment</h3>
+              <div class="mb-3">
+                <div class="form-check form-check-inline mb-2">
+                  <input class="form-check-input" type="radio" name="payment-method" id="pay-card" checked>
+                  <label class="form-check-label text-secondary small" for="pay-card">Credit Card (Visa, MasterCard, Amex)</label>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-12">
+                  <label class="form-label font-ui fw-bold small">Card Number</label>
+                  <input type="text" class="form-control" placeholder="4242 4242 4242 4242" id="cc-number" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label font-ui fw-bold small">Expiry Date</label>
+                  <input type="text" class="form-control" placeholder="MM/YY" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label font-ui fw-bold small">Security Code (CVC)</label>
+                  <input type="password" class="form-control" placeholder="***" required>
+                </div>
+              </div>
+
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="terms-agree" required>
+                <label class="form-check-label text-secondary small" for="terms-agree">
+                  I agree to the terms of service, recurring billing cycles, and cancellation policies.
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary-custom w-100 font-ui text-center">Place Order & Start Subscription</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Summary column -->
+        <div class="col-lg-5">
+          <div class="card p-4 bg-light shadow-sm" id="checkout-summary-wrapper">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-md-6 col-xl-3">
+          <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success font-ui mb-3" href="index.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M17.636 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>FreshBox</span>
+          </a>
+          <p class="text-secondary small">FreshBox is a commercial-grade grocery subscription platform sourcing certified organic and pesticide-free foods directly from ethical, sustainable local farms.</p>
+          <div class="footer-social-wrapper">
+            <a href="#" class="footer-social-icon" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H7v3h2v9h3v-9h2.72l.4-3H12V6.5a1 1 0 0 1 1-1h1.5V2H12c-2.44 0-4 1.56-4 4V8z"/></svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-2 offset-xl-1">
+          <h4 class="footer-title">Shop</h4>
+          <a href="shop.html?category=fruits" class="footer-link">Fruits</a>
+          <a href="shop.html?category=vegetables" class="footer-link">Vegetables</a>
+          <a href="shop.html?category=pantry" class="footer-link">Pantry</a>
+          <a href="shop.html?category=dairy" class="footer-link">Dairy & Eggs</a>
+          <a href="shop.html?category=bakery" class="footer-link">Bakery</a>
+          <a href="shop.html?organic=true" class="footer-link">Organic</a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <h4 class="footer-title">Customer Support</h4>
+          <a href="index.html#how-it-works" class="footer-link">How It Works</a>
+          <a href="delivery-options.html" class="footer-link">Delivery Areas</a>
+          <a href="dashboard.html" class="footer-link">Subscription Help</a>
+          <a href="contact.html" class="footer-link">Returns Policy</a>
+          <a href="contact.html" class="footer-link">Frequently Asked Questions</a>
+          <a href="contact.html" class="footer-link">Contact Support</a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <h4 class="footer-title">Newsletter + Social</h4>
+          <p class="text-secondary small mb-3">Join our community for weekly healthy lifestyle tips, recipes, and $10 off your first subscription box.</p>
+          <form class="mb-3" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+            <div class="input-group">
+              <input type="email" class="form-control" placeholder="Email Address" required>
+              <button class="btn btn-success" type="submit">Join</button>
+            </div>
+          </form>
+          <div class="d-flex gap-2">
+            <span class="badge bg-dark">Visa</span>
+            <span class="badge bg-dark">MasterCard</span>
+            <span class="badge bg-dark">Amex</span>
+            <span class="badge bg-dark">PayPal</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        <p class="mb-0">&copy; 2026 FreshBox Subscription Service. All rights reserved. ThemeForest quality standard.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/animations.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.renderCheckoutSummary = () => {
+        const wrapper = document.querySelector('#checkout-summary-wrapper');
+        const cart = window.getCart();
+
+        if (!wrapper) return;
+        wrapper.innerHTML = '';
+
+        if (cart.length === 0) {
+          wrapper.innerHTML = `
+            <div class="text-center py-4">
+              <h4 class="font-headings">Summary Empty</h4>
+              <p class="text-muted small">No items added to checkout yet.</p>
+              <a href="shop.html" class="btn btn-success btn-sm mt-2">Browse Shop</a>
+            </div>
+          `;
+          return;
+        }
+
+        let itemsHTML = '';
+        let subtotal = 0;
+        let isSubscriptionActive = false;
+
+        cart.forEach(item => {
+          const itemTotal = item.price * item.quantity;
+          subtotal += itemTotal;
+          if (item.isSubscription) isSubscriptionActive = true;
+
+          itemsHTML += `
+            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-0 py-2">
+              <div>
+                <span class="badge bg-success rounded-pill me-2">${item.quantity}x</span>
+                <span class="font-ui small text-dark">${item.name}</span>
+                ${item.isSubscription ? '<div class="text-success small" style="font-size:0.75rem;">📦 Weekly Sub</div>' : ''}
+              </div>
+              <span class="font-ui fw-bold small text-dark">$${itemTotal.toFixed(2)}</span>
+            </li>
+          `;
+        });
+
+        wrapper.innerHTML = `
+          <h4 class="font-headings h5 mb-3 border-bottom pb-2">Order Review</h4>
+          <ul class="list-group list-group-flush bg-transparent mb-3">
+            ${itemsHTML}
+          </ul>
+          
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-secondary small">Subtotal</span>
+            <span class="font-ui fw-bold text-dark">$${subtotal.toFixed(2)}</span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+            <span class="text-secondary small">Delivery</span>
+            <span class="text-success font-ui fw-bold small">FREE</span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="fw-bold font-headings">Grand Total</span>
+            <span class="h3 price mb-0">$${subtotal.toFixed(2)}</span>
+          </div>
+
+          ${isSubscriptionActive ? `
+            <div class="alert alert-success d-flex align-items-center gap-2 mb-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span style="font-size: 0.8rem;">Recurring billing cycle will occur weekly. Pause/Modify in dashboard.</span>
+            </div>
+          ` : ''}
+        `;
+      };
+
+      // Form submission
+      const form = document.querySelector('#checkout-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          // Sync billing/address information to dashboard states
+          const street = document.querySelector('#ship-street').value;
+          const city = document.querySelector('#ship-city').value;
+          const zip = document.querySelector('#ship-zip').value;
+          const ccNumber = document.querySelector('#cc-number').value;
+
+          const savedState = {
+            status: 'Active',
+            frequency: 'Weekly',
+            nextDelivery: 'Wednesday, August 19, 2026',
+            skipNext: false,
+            address: `${street}, ${city}, ${zip}`,
+            paymentMethod: `Visa ending in ${ccNumber.slice(-4) || '4242'}`
+          };
+
+          localStorage.setItem('subscription_state', JSON.stringify(savedState));
+          
+          // Clear cart
+          window.setCart([]);
+          
+          alert('Order placed successfully! Subscription is active. Redirecting to your dashboard...');
+          window.location.href = 'dashboard.html';
+        });
+      }
+
+      window.renderCheckoutSummary();
+    });
+  </script>
+</body>
+</html>

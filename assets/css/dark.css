@@ -1,0 +1,293 @@
+/* --- DARK MODE OVERRIDES --- */
+[data-theme="dark"] {
+  --primary: #15803D;
+  --primary-rgb: 21, 128, 61;
+  --secondary: #166534;
+  --secondary-rgb: 22, 101, 52;
+  --accent: #FBBF24;
+  --accent-rgb: 251, 191, 36;
+  --highlight: #2DD4BF;
+  --highlight-rgb: 45, 212, 191;
+  --background: #07130C;
+  --surface: #0F2116;
+  --surface-rgb: 15, 33, 22;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.4);
+
+  /* Bootstrap Global Variables Mapping */
+  --bs-body-color: #F8FAFC;
+  --bs-body-bg: #07130C;
+  --bs-heading-color: #F8FAFC;
+  --bs-secondary-color: #CBD5E1;
+  --bs-tertiary-color: #CBD5E1;
+  --bs-border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Glassmorphism adjustments for Dark Mode */
+[data-theme="dark"] .glass-card {
+  background: rgba(15, 33, 22, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-md);
+}
+[data-theme="dark"] .glass-card:hover {
+  border: 1px solid rgba(45, 212, 191, 0.15);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Specific component overrides for Dark Mode */
+[data-theme="dark"] .navbar-custom {
+  background: rgba(15, 33, 22, 0.85);
+  border-bottom: 1px solid var(--border-color);
+}
+[data-theme="dark"] .navbar-action-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+[data-theme="dark"] .nav-link-custom:hover, 
+[data-theme="dark"] .nav-link-custom.active {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--highlight) !important;
+}
+
+[data-theme="dark"] .mega-menu-dropdown {
+  background: var(--surface);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-primary-custom {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+[data-theme="dark"] .btn-primary-custom:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .btn-secondary-custom {
+  background: var(--surface);
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .btn-secondary-custom:hover {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--highlight) !important;
+  border-color: var(--highlight);
+}
+
+[data-theme="dark"] .category-icon-wrapper {
+  background: rgba(255, 255, 255, 0.04);
+}
+[data-theme="dark"] .category-card:hover .category-icon-wrapper {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .product-card-wishlist {
+  background: rgba(15, 33, 22, 0.7);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+[data-theme="dark"] .product-card-wishlist:hover {
+  background: #4C0519;
+  color: #FDA4AF;
+  border-color: #F43F5E;
+}
+
+[data-theme="dark"] .product-image-container {
+  background: #11291B;
+}
+
+[data-theme="dark"] .product-weight {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .product-card-btn {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .product-card-btn:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .plan-card {
+  background: rgba(15, 33, 22, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+[data-theme="dark"] .plan-card:hover {
+  background: rgba(15, 33, 22, 0.65);
+  border-color: rgba(45, 212, 191, 0.2);
+}
+[data-theme="dark"] .plan-card.popular {
+  border-color: rgba(45, 212, 191, 0.2);
+}
+
+[data-theme="dark"] .box-option-card {
+  border-color: var(--border-color);
+  background: var(--surface);
+}
+[data-theme="dark"] .box-option-card.active {
+  border-color: var(--primary);
+  background: rgba(21, 128, 61, 0.05);
+}
+
+/* Form overrides */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .form-control-sm,
+[data-theme="dark"] .form-select-sm,
+[data-theme="dark"] textarea.form-control {
+  background-color: #172F20;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus,
+[data-theme="dark"] textarea.form-control:focus {
+  background-color: #1F3D2B;
+  border-color: var(--highlight);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 0.25rem rgba(45, 212, 191, 0.15);
+}
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] textarea.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+[data-theme="dark"] select.form-select option {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .form-check-input {
+  background-color: #172F20;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+[data-theme="dark"] .form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Global Text and Component Highlights in Dark Mode */
+[data-theme="dark"] body {
+  background-color: var(--background) !important;
+  background: radial-gradient(circle at 10% 20%, rgba(21, 128, 61, 0.12) 0%, var(--background) 90%) !important;
+  color: var(--text-primary);
+}
+[data-theme="dark"] .form-label {
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .text-muted {
+  color: var(--text-secondary) !important;
+}
+[data-theme="dark"] .text-secondary {
+  color: var(--text-secondary) !important;
+}
+[data-theme="dark"] .text-success {
+  color: #4ADE80 !important; /* Lighter bright green for high readability */
+}
+[data-theme="dark"] .card {
+  background-color: var(--surface);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .card a:not(.btn) {
+  color: #4ADE80 !important;
+}
+[data-theme="dark"] .card a:not(.btn):hover {
+  color: #FFFFFF !important;
+}
+
+/* Card layout overrides for generic content */
+[data-theme="dark"] .card {
+  background-color: var(--surface);
+  border-color: var(--border-color);
+}
+
+/* Custom badges */
+[data-theme="dark"] .badge-light {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+/* Tables in Dark Mode */
+[data-theme="dark"] .table {
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .table th,
+[data-theme="dark"] .table td {
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+/* Footer overrides in Dark Mode */
+[data-theme="dark"] .footer-custom {
+  background: #111A15;
+  color: #CBD5E1;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+[data-theme="dark"] .footer-title {
+  color: #FFFFFF;
+}
+[data-theme="dark"] .footer-link {
+  color: #94A3B8;
+}
+[data-theme="dark"] .footer-link:hover {
+  color: var(--highlight);
+}
+[data-theme="dark"] .footer-social-icon {
+  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #64748B;
+}
+
+/* Hero / Header Section overrides in Dark Mode */
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .bg-white {
+  background-color: var(--surface) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme="dark"] .hero-section {
+  background: radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.12) 0%, transparent 60%),
+              radial-gradient(circle at 10% 80%, rgba(21, 128, 61, 0.15) 0%, transparent 50%) !important;
+}
+[data-theme="dark"] .hero-tagline,
+[data-theme="dark"] .section-tagline {
+  color: var(--highlight) !important;
+  text-shadow: 0 2px 10px rgba(45, 212, 191, 0.1);
+}
+[data-theme="dark"] .hero-title span {
+  color: var(--highlight) !important;
+  background: linear-gradient(120deg, var(--highlight), #4ADE80) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] .section-title {
+  color: var(--text-primary) !important;
+}
+
+/* Dropdown Menu overrides in Dark Mode */
+[data-theme="dark"] .dropdown-menu {
+  background-color: var(--surface) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme="dark"] .dropdown-item {
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: var(--highlight) !important;
+}

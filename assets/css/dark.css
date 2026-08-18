@@ -1,42 +1,44 @@
 /* --- DARK MODE OVERRIDES --- */
 [data-theme="dark"] {
-  --primary: #15803D;
-  --primary-rgb: 21, 128, 61;
-  --secondary: #166534;
-  --secondary-rgb: 22, 101, 52;
-  --accent: #FBBF24;
-  --accent-rgb: 251, 191, 36;
-  --highlight: #2DD4BF;
-  --highlight-rgb: 45, 212, 191;
-  --background: #07130C;
-  --surface: #0F2116;
-  --surface-rgb: 15, 33, 22;
+  --primary: #22C55E;
+  --primary-rgb: 34, 197, 94;
+  --secondary: #16A34A;
+  --secondary-rgb: 22, 163, 74;
+  --accent: #F59E0B;
+  --accent-rgb: 245, 158, 11;
+  --highlight: #10B981;
+  --highlight-rgb: 16, 185, 129;
+  --background: #090E0B;
+  --surface: #121814;
+  --surface-rgb: 18, 24, 20;
+  --card-bg: #1A221E;
+  --card-bg-rgb: 26, 34, 30;
   --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.4);
+  --text-secondary: #94A3B8;
+  --border-color: rgba(255, 255, 255, 0.06);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
 
   /* Bootstrap Global Variables Mapping */
   --bs-body-color: #F8FAFC;
-  --bs-body-bg: #07130C;
+  --bs-body-bg: #090E0B;
   --bs-heading-color: #F8FAFC;
-  --bs-secondary-color: #CBD5E1;
-  --bs-tertiary-color: #CBD5E1;
-  --bs-border-color: rgba(255, 255, 255, 0.08);
+  --bs-secondary-color: #94A3B8;
+  --bs-tertiary-color: #94A3B8;
+  --bs-border-color: rgba(255, 255, 255, 0.06);
 }
 
 /* Glassmorphism adjustments for Dark Mode */
 [data-theme="dark"] .glass-card {
-  background: rgba(15, 33, 22, 0.4);
+  background: rgba(26, 34, 30, 0.55);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: var(--shadow-md);
 }
 [data-theme="dark"] .glass-card:hover {
-  border: 1px solid rgba(45, 212, 191, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.15);
   box-shadow: var(--shadow-lg);
 }
 
@@ -96,7 +98,7 @@
 }
 
 [data-theme="dark"] .product-image-container {
-  background: #11291B;
+  background: #141c18;
 }
 
 [data-theme="dark"] .product-weight {
@@ -113,15 +115,15 @@
 }
 
 [data-theme="dark"] .plan-card {
-  background: rgba(15, 33, 22, 0.45);
+  background: rgba(26, 34, 30, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 [data-theme="dark"] .plan-card:hover {
-  background: rgba(15, 33, 22, 0.65);
-  border-color: rgba(45, 212, 191, 0.2);
+  background: rgba(26, 34, 30, 0.75);
+  border-color: rgba(16, 185, 129, 0.25);
 }
 [data-theme="dark"] .plan-card.popular {
-  border-color: rgba(45, 212, 191, 0.2);
+  border-color: rgba(16, 185, 129, 0.3);
 }
 
 [data-theme="dark"] .box-option-card {
@@ -139,39 +141,42 @@
 [data-theme="dark"] .form-control-sm,
 [data-theme="dark"] .form-select-sm,
 [data-theme="dark"] textarea.form-control {
-  background-color: #172F20;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: var(--text-primary);
+  background-color: var(--surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23cbd5e1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
 }
 [data-theme="dark"] .form-control:focus,
 [data-theme="dark"] .form-select:focus,
 [data-theme="dark"] textarea.form-control:focus {
-  background-color: #1F3D2B;
-  border-color: var(--highlight);
-  color: var(--text-primary);
-  box-shadow: 0 0 0 0.25rem rgba(45, 212, 191, 0.15);
+  background-color: var(--card-bg) !important;
+  border-color: var(--highlight) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.15) !important;
 }
 [data-theme="dark"] .form-control::placeholder,
 [data-theme="dark"] textarea.form-control::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.45) !important;
 }
 [data-theme="dark"] select.form-select option {
-  background-color: var(--surface);
-  color: var(--text-primary);
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
 }
 [data-theme="dark"] .form-check-input {
-  background-color: #172F20;
-  border-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--surface) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
 }
 [data-theme="dark"] .form-check-input:checked {
-  background-color: var(--primary);
-  border-color: var(--primary);
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
 }
 
 /* Global Text and Component Highlights in Dark Mode */
 [data-theme="dark"] body {
   background-color: var(--background) !important;
-  background: radial-gradient(circle at 10% 20%, rgba(21, 128, 61, 0.12) 0%, var(--background) 90%) !important;
+  background: var(--background) !important;
   color: var(--text-primary);
 }
 [data-theme="dark"] .form-label {
@@ -186,9 +191,12 @@
 [data-theme="dark"] .text-success {
   color: #4ADE80 !important; /* Lighter bright green for high readability */
 }
-[data-theme="dark"] .card {
-  background-color: var(--surface);
-  border-color: var(--border-color);
+[data-theme="dark"] .card,
+[data-theme="dark"] .category-card,
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .box-option-card {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
   color: var(--text-primary);
 }
 [data-theme="dark"] .card a:not(.btn) {
@@ -200,8 +208,8 @@
 
 /* Card layout overrides for generic content */
 [data-theme="dark"] .card {
-  background-color: var(--surface);
-  border-color: var(--border-color);
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
 }
 
 /* Custom badges */
@@ -212,15 +220,20 @@
 
 /* Tables in Dark Mode */
 [data-theme="dark"] .table {
-  color: var(--text-primary);
-  border-color: var(--border-color);
+  --bs-table-color: var(--text-primary) !important;
+  --bs-table-bg: transparent !important;
+  --bs-table-border-color: var(--border-color) !important;
+  --bs-table-striped-color: var(--text-primary) !important;
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.02) !important;
+  --bs-table-hover-color: var(--text-primary) !important;
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.04) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
 }
 [data-theme="dark"] .table th,
 [data-theme="dark"] .table td {
-  border-color: var(--border-color);
-}
-[data-theme="dark"] .table-striped tbody tr:nth-of-type(odd) {
-  background-color: rgba(255, 255, 255, 0.01);
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
 }
 
 /* Footer overrides in Dark Mode */
@@ -254,8 +267,16 @@
   border-color: var(--border-color) !important;
 }
 [data-theme="dark"] .hero-section {
-  background: radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.12) 0%, transparent 60%),
-              radial-gradient(circle at 10% 80%, rgba(21, 128, 61, 0.15) 0%, transparent 50%) !important;
+  background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+              radial-gradient(circle at 10% 80%, rgba(34, 197, 94, 0.08) 0%, transparent 50%),
+              linear-gradient(180deg, var(--surface) 0%, var(--background) 100%) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+[data-theme="dark"] header.py-5 {
+  background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+              radial-gradient(circle at 10% 80%, rgba(34, 197, 94, 0.08) 0%, transparent 50%),
+              linear-gradient(180deg, var(--surface) 0%, var(--background) 100%) !important;
+  border-bottom: 1px solid var(--border-color);
 }
 [data-theme="dark"] .hero-tagline,
 [data-theme="dark"] .section-tagline {
@@ -289,5 +310,38 @@
 [data-theme="dark"] .dropdown-item:hover,
 [data-theme="dark"] .dropdown-item:focus {
   background-color: rgba(255, 255, 255, 0.05) !important;
+  color: var(--highlight) !important;
+}
+
+/* Accordion overrides in Dark Mode */
+[data-theme="dark"] .accordion-item {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .accordion-button {
+  background-color: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .accordion-button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+}
+[data-theme="dark"] .accordion-button:not(.collapsed) {
+  background-color: var(--surface) !important;
+  color: var(--highlight) !important;
+}
+[data-theme="dark"] .accordion-button:not(.collapsed)::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2310b981'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+}
+[data-theme="dark"] .accordion-body {
+  color: var(--text-secondary) !important;
+}
+
+/* Global text-dark fixes for Dark Mode (excluding badges) */
+[data-theme="dark"] .text-dark:not(.badge) {
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] a.text-dark:hover {
   color: var(--highlight) !important;
 }

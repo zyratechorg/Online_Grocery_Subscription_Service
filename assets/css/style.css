@@ -133,6 +133,14 @@ a:hover {
   background: rgba(22, 101, 52, 0.05);
 }
 
+/* Ensure dropdown menus are hidden by default before interaction */
+.dropdown-menu {
+  display: none;
+}
+.dropdown-menu.show {
+  display: block;
+}
+
 /* Mega Menu setup */
 .mega-menu-wrapper {
   position: static !important;
@@ -885,13 +893,111 @@ a:hover {
   }
 }
 
+@media (max-width: 767.98px) {
+  .section-title {
+    font-size: 1.6rem;
+  }
+  .hero-title {
+    font-size: 2rem;
+  }
+  .section-title-wrapper {
+    margin-bottom: 2.5rem;
+  }
+  .hero-image-floating {
+    width: 110px;
+    bottom: -15px;
+    left: -15px;
+    border-width: 3px;
+  }
+  html[dir="rtl"] .hero-image-floating {
+    left: auto;
+    right: -15px;
+  }
+}
+
+/* --- SUBPAGE HERO SECTION CONSISTENT HEIGHT --- */
+section.bg-light.border-bottom {
+  min-height: 180px;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
 /* --- RTL COMPATIBILITY OVERRIDES --- */
 html[dir="rtl"] {
   text-align: right;
 }
+html[dir="rtl"] .ms-auto {
+  margin-right: auto !important;
+  margin-left: 0 !important;
+}
+html[dir="rtl"] .me-auto {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+html[dir="rtl"] .ms-1 {
+  margin-right: 0.25rem !important;
+  margin-left: 0 !important;
+}
+html[dir="rtl"] .ms-2 {
+  margin-right: 0.5rem !important;
+  margin-left: 0 !important;
+}
+html[dir="rtl"] .ms-3 {
+  margin-right: 1rem !important;
+  margin-left: 0 !important;
+}
+html[dir="rtl"] .dropdown-menu-end {
+  right: auto !important;
+  left: 0 !important;
+}
+html[dir="rtl"] .text-start {
+  text-align: right !important;
+}
+html[dir="rtl"] .text-end {
+  text-align: left !important;
+}
+@media (min-width: 992px) {
+  html[dir="rtl"] .ms-lg-4 {
+    margin-right: 1.5rem !important;
+    margin-left: 0 !important;
+  }
+}
 html[dir="rtl"] body {
   direction: rtl;
   unicode-bidi: embed;
+}
+html[dir="rtl"] .form-select {
+  background-position: left 0.75rem center !important;
+  padding-left: 2.25rem !important;
+  padding-right: 0.75rem !important;
+}
+html[dir="rtl"] .dropdown-toggle::after {
+  margin-left: 0 !important;
+  margin-right: 0.255em !important;
+}
+html[dir="rtl"] .accordion-button {
+  text-align: right !important;
+}
+html[dir="rtl"] .accordion-button::after {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+html[dir="rtl"] .form-check {
+  padding-left: 0;
+  padding-right: 1.5em;
+  text-align: right;
+}
+html[dir="rtl"] .form-check .form-check-input {
+  float: right;
+  margin-left: 0;
+  margin-right: -1.5em;
+}
+html[dir="rtl"] .form-check-inline {
+  margin-right: 0;
+  margin-left: 1rem;
 }
 html[dir="rtl"] .navbar-action-badge {
   right: auto;

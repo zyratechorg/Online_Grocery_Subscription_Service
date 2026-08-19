@@ -119,6 +119,10 @@ a:hover {
   width: auto;
 }
 
+.navbar-brand {
+  font-size: 1.25rem;
+}
+
 .nav-link-custom {
   font-family: var(--font-ui);
   font-weight: 500;
@@ -613,7 +617,8 @@ a:hover {
 .plan-popular-badge {
   position: absolute;
   top: 1.5rem;
-  right: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
   background: var(--primary);
   color: #FFFFFF;
   font-family: var(--font-ui);
@@ -621,6 +626,7 @@ a:hover {
   font-size: 0.75rem;
   padding: 0.25rem 0.75rem;
   border-radius: 50px;
+  white-space: nowrap;
 }
 .plan-title {
   font-size: 1.5rem;
@@ -1015,13 +1021,23 @@ html[dir="rtl"] .product-card-badge {
   left: auto;
   right: 1rem;
 }
-html[dir="rtl"] .plan-popular-badge {
-  right: auto;
-  left: 1.5rem;
-}
+
 html[dir="rtl"] .btn-primary-custom svg,
 html[dir="rtl"] .btn-secondary-custom svg {
   transform: scaleX(-1);
+}
+
+/* RTL overrides for password toggle */
+html[dir="rtl"] .toggle-password-btn {
+  right: auto !important;
+  left: 0 !important;
+  margin-right: 0 !important;
+  margin-left: 0.5rem !important;
+}
+
+html[dir="rtl"] .form-control.pe-5 {
+  padding-right: 0.75rem !important;
+  padding-left: 3rem !important;
 }
 
 /* Bootstrap font weight overrides to maintain requested typography hierarchy */
